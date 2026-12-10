@@ -1,19 +1,16 @@
 
 <!DOCTYPE html>
-<html lang="en">
-
+<html lang="mn">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
 <title>My Valentine 💗</title>
 
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Mongolian:wght@400;700&display=swap" rel="stylesheet">
+
 <style>
-
-/* =========================
-   GENERAL
-========================= */
-
 * {
     margin: 0;
     padding: 0;
@@ -22,424 +19,230 @@
 
 body {
     min-height: 100vh;
-    font-family: 'Segoe UI', sans-serif;
-    background: linear-gradient(
-        135deg,
-        #ffe6ef,
-        #fff0f5,
-        #ffd6e7
-    );
-
+    background: linear-gradient(135deg, #fff5f8, #ffe4ed, #fff8fb);
+    font-family: "Noto Sans Mongolian", serif;
+    color: #b54b70;
     display: flex;
     justify-content: center;
     align-items: center;
-
+    padding: 20px;
     overflow-x: hidden;
-    overflow-y: auto;
 }
 
-/* =========================
-   FLOATING BACKGROUND HEARTS
-========================= */
-
-.bg-heart {
-    position: fixed;
-    color: #ff8db5;
-    opacity: 0.6;
-    pointer-events: none;
-
-    animation: floatHeart 6s infinite ease-in-out;
-}
-
-.bg-heart:nth-child(1) {
-    top: 10%;
-    left: 8%;
-    font-size: 35px;
-}
-
-.bg-heart:nth-child(2) {
-    top: 20%;
-    right: 10%;
-    font-size: 25px;
-    animation-delay: 1s;
-}
-
-.bg-heart:nth-child(3) {
-    bottom: 10%;
-    left: 12%;
-    font-size: 40px;
-    animation-delay: 2s;
-}
-
-.bg-heart:nth-child(4) {
-    bottom: 15%;
-    right: 8%;
-    font-size: 30px;
-    animation-delay: 3s;
-}
-
-@keyframes floatHeart {
-
-    0%, 100% {
-        transform: translateY(0) rotate(-10deg);
-    }
-
-    50% {
-        transform: translateY(-25px) rotate(10deg);
-    }
-}
-
-/* =========================
-   MAIN CARD
-========================= */
-
-.card {
-    width: 92%;
-    max-width: 460px;
-
-    background: rgba(255,255,255,0.88);
-
-    padding: 30px 22px;
-
-    border-radius: 30px;
-
-    border: 2px solid #ffd0e0;
-
-    box-shadow:
-        0 15px 40px rgba(255, 105, 150, 0.2);
-
-    text-align: center;
-
-    position: relative;
-    z-index: 2;
-
-    margin: 25px 0;
-}
-
-/* =========================
-   TITLE
-========================= */
-
-.top-heart {
-    color: #ff6f9f;
-    font-size: 30px;
-
-    animation: heartbeat 1.5s infinite;
-}
-
-h1 {
-    color: #d94f80;
-
-    font-size: clamp(25px, 6vw, 34px);
-
-    font-weight: 800;
-
-    margin: 12px 0;
-}
-
-.subtitle {
-    color: #d87998;
-    font-size: 16px;
-    margin-bottom: 20px;
-}
-
-/* =========================
-   ANIME IMAGE
-========================= */
-
-.anime-container {
-    position: relative;
-
+.container {
     width: 100%;
+    max-width: 850px;
+    min-height: 90vh;
+    background: rgba(255,255,255,0.45);
+    border: 2px solid #ffd0df;
+    border-radius: 28px;
+    padding: 30px 20px;
+    text-align: center;
+    position: relative;
+    box-shadow: 0 10px 35px #f4a8c433;
+}
 
+/* Хөвөх зүрх */
+.heart {
+    position: fixed;
+    color: #ffb2cc;
+    font-size: 25px;
+    animation: floating 5s infinite ease-in-out;
+    pointer-events: none;
+}
+
+.heart1 { top: 10%; left: 8%; }
+.heart2 { top: 20%; right: 8%; animation-delay: 1s; }
+.heart3 { bottom: 15%; left: 10%; animation-delay: 2s; }
+.heart4 { bottom: 12%; right: 12%; animation-delay: 3s; }
+
+@keyframes floating {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-18px); }
+}
+
+/* Дээд хэсгийн бичиг */
+.top {
     display: flex;
-    justify-content: center;
+    flex-direction: column;
     align-items: center;
-
-    margin: 20px auto;
+    gap: 12px;
+    margin-bottom: 25px;
 }
 
-.anime-picture {
-    width: 85%;
-    max-width: 350px;
-
-    height: auto;
-
-    border-radius: 25px;
-
-    border: 4px solid white;
-
-    box-shadow:
-        0 10px 30px rgba(255, 105, 150, 0.25);
-
-    animation: animeFloat 3s ease-in-out infinite;
-}
-
-@keyframes animeFloat {
-
-    0%, 100% {
-        transform: translateY(0);
-    }
-
-    50% {
-        transform: translateY(-10px);
-    }
-}
-
-/* Image hearts */
-
-.image-heart {
-    position: absolute;
-
-    font-size: 28px;
-
-    animation: heartFloat 2.5s infinite ease-in-out;
-}
-
-.heart1 {
-    top: 10%;
-    left: 5%;
-}
-
-.heart2 {
-    top: 20%;
-    right: 5%;
-
-    animation-delay: 0.5s;
-}
-
-.heart3 {
-    bottom: 10%;
-    left: 8%;
-
-    animation-delay: 1s;
-}
-
-.heart4 {
-    bottom: 15%;
-    right: 8%;
-
-    animation-delay: 1.5s;
-}
-
-@keyframes heartFloat {
-
-    0%, 100% {
-        transform: translateY(0) scale(1);
-    }
-
-    50% {
-        transform: translateY(-15px) scale(1.2);
-    }
-}
-
-/* =========================
-   QUESTION
-========================= */
-
-.question {
-    color: #d94f80;
-
-    font-size: 20px;
-
+.top-title {
+    font-size: clamp(22px, 4vw, 32px);
+    line-height: 1.8;
+    color: #a83d64;
     font-weight: bold;
-
-    margin: 20px 0 25px;
+    writing-mode: horizontal-tb;
 }
 
-/* =========================
-   BUTTONS
-========================= */
+.top-subtitle {
+    font-size: clamp(14px, 2.5vw, 18px);
+    line-height: 1.8;
+    color: #c66b8c;
+    writing-mode: horizontal-tb;
+}
 
+/* Зургийн хэсэг */
+.photo-area {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    margin: 20px auto;
+    width: 100%;
+}
+
+.my-photo {
+    display: block;
+    width: min(100%, 440px);
+    max-height: 540px;
+    object-fit: cover;
+    border-radius: 25px;
+    border: 4px solid white;
+    box-shadow: 0 8px 25px #e9a1bc55;
+    animation: bob 3s ease-in-out infinite;
+}
+
+@keyframes bob {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-5px); }
+}
+
+/* Зургийн хажуугийн бичиг */
+.side-text {
+    writing-mode: horizontal-tb;
+    text-orientation: mixed;
+    width: 100%;
+    height: auto;
+    font-size: clamp(16px, 3vw, 21px);
+    line-height: 1.8;
+    color: #b94b70;
+    text-align: center;
+}
+
+/* Асуулт */
+.question {
+    writing-mode: horizontal-tb;
+    width: 100%;
+    height: auto;
+    font-size: clamp(18px, 3vw, 25px);
+    line-height: 1.8;
+    color: #b54b70;
+    margin: 25px auto 15px;
+    text-align: center;
+}
+
+/* Тийм Үгүй товч */
 .buttons {
     display: flex;
-
+    flex-direction: row;
     justify-content: center;
     align-items: center;
-
-    gap: 20px;
-
-    min-height: 60px;
-
-    position: relative;
+    gap: 18px;
+    margin: 20px auto;
+    flex-wrap: wrap;
 }
 
 button {
-    font-family: inherit;
-
-    font-size: 17px;
-
-    font-weight: bold;
-
-    padding: 13px 30px;
-
-    border-radius: 50px;
-
-    cursor: pointer;
-
-    transition: 0.3s;
-}
-
-/* YES BUTTON */
-
-#yesBtn {
-    background: linear-gradient(
-        135deg,
-        #ff80aa,
-        #ed4f82
-    );
-
-    color: white;
-
     border: none;
-
-    box-shadow:
-        0 6px 18px rgba(255, 105, 150, 0.35);
+    border-radius: 30px;
+    padding: 13px 28px;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+    font-family: inherit;
+    writing-mode: horizontal-tb;
 }
 
-#yesBtn:hover {
+#yes {
+    color: white;
+    background: linear-gradient(135deg, #ff8db5, #f05d91);
+    box-shadow: 0 5px 15px #f28cb455;
+}
+
+#yes:hover {
     transform: scale(1.1);
-
-    box-shadow:
-        0 10px 25px rgba(255, 105, 150, 0.5);
 }
 
-/* NO BUTTON */
-
-#noBtn {
+#no {
+    color: #d75b87;
     background: white;
-
-    color: #e75480;
-
-    border: 2px solid #ffc2d5;
-
-    box-shadow:
-        0 5px 15px rgba(255, 105, 150, 0.15);
+    border: 2px solid #ffc4d8;
 }
 
-/* =========================
-   SUCCESS MESSAGE
-========================= */
-
+/* Тийм дарсны дараах хэсэг */
 #success {
     display: none;
-
-    animation: successPop 0.7s ease;
+    animation: pop 0.6s ease;
 }
 
-.success-title {
-    color: #e75480;
-
-    font-size: 35px;
-
-    margin: 15px 0;
-}
-
-.success-emoji {
-    font-size: 75px;
-
-    animation: heartbeat 1.2s infinite;
-}
-
-.success-text {
-    color: #d94f80;
-
-    font-size: 19px;
-
-    font-weight: bold;
-
-    margin: 15px 0;
-}
-
-.love-letter {
-    background: #fff0f6;
-
-    border: 2px dashed #ffabc8;
-
-    border-radius: 20px;
-
-    padding: 20px;
-
-    color: #c94f7a;
-
-    font-size: 17px;
-
+#success h2 {
+    writing-mode: horizontal-tb;
+    font-size: clamp(22px, 4vw, 32px);
     line-height: 1.8;
-
-    margin-top: 20px;
+    margin: 20px auto;
+    color: #e45b8a;
 }
 
-/* =========================
-   HEARTBEAT
-========================= */
-
-@keyframes heartbeat {
-
-    0%, 100% {
-        transform: scale(1);
-    }
-
-    50% {
-        transform: scale(1.12);
-    }
+#success p {
+    writing-mode: horizontal-tb;
+    font-size: clamp(15px, 2.5vw, 19px);
+    line-height: 1.9;
+    margin: 15px auto;
+    color: #c14d79;
 }
 
-/* =========================
-   SUCCESS ANIMATION
-========================= */
+.cat {
+    display: block;
+    width: min(100%, 400px);
+    max-height: 450px;
+    object-fit: contain;
+    border-radius: 25px;
+    border: 4px solid white;
+    box-shadow: 0 8px 25px #e9a1bc55;
+    margin: 15px auto;
+}
 
-@keyframes successPop {
-
+@keyframes pop {
     from {
         opacity: 0;
-        transform: scale(0.5);
+        transform: scale(0.7);
     }
-
     to {
         opacity: 1;
         transform: scale(1);
     }
 }
 
-/* =========================
-   HEARTS EXPLOSION
-========================= */
-
-.flying-heart {
-    position: fixed;
-
-    pointer-events: none;
-
-    z-index: 999;
-
-    animation: heartRise 3s ease-out forwards;
-}
-
-@keyframes heartRise {
-
-    0% {
-        transform: translateY(0) scale(0.5);
-        opacity: 1;
-    }
-
-    100% {
-        transform: translateY(-100vh) scale(1.5);
+@keyframes rise {
+    to {
+        transform: translateY(-100vh);
         opacity: 0;
     }
 }
 
-/* =========================
-   MOBILE
-========================= */
-
-@media (max-width: 480px) {
-
-    .card {
-        padding: 25px 15px;
+/* Гар утас */
+@media (max-width: 600px) {
+    .container {
+        padding: 22px 12px;
     }
 
-    .anime-picture {
-        width: 90%;
+    .top-title {
+        font-size: 22px;
+    }
+
+    .top-subtitle {
+        font-size: 14px;
+    }
+
+    .my-photo {
+        width: 100%;
+        max-height: 420px;
     }
 
     .question {
@@ -447,282 +250,135 @@ button {
     }
 
     button {
-        padding: 12px 25px;
+        padding: 12px 22px;
         font-size: 16px;
     }
-
 }
-
 </style>
-
 </head>
 
 <body>
 
-<!-- Background hearts -->
+<div class="heart heart1">♡</div>
+<div class="heart heart2">💗</div>
+<div class="heart heart3">♡</div>
+<div class="heart heart4">💖</div>
 
-<div class="bg-heart">♡</div>
-<div class="bg-heart">💗</div>
-<div class="bg-heart">♡</div>
-<div class="bg-heart">💖</div>
+<div class="container">
 
+    <div class="top">
+        <div style="font-size:32px;">୨୧ 🎀 ୨୧</div>
 
-<!-- MAIN CARD -->
+        <div class="top-title">
+            ᠴᠢ ᠮᠢᠨᠦ ᠸᠠᠯᠧᠨᠲ᠋ᠢᠨ ᠪᠣᠯᠬᠤ ᠤᠤ?
+        </div>
+    </div>
 
-<div class="card">
+    <div id="main">
 
-    <div class="top-heart">♡</div>
+        <div class="photo-area">
 
-    <h1>
-        Will you be my Valentine?
-    </h1>
+            <img src="myphoto.webp"
+                 class="my-photo"
+                 alt="My Valentine Photo">
 
-    <p class="subtitle">
-        I have a little surprise for you... 💌
-    </p>
-
-
-    <!-- QUESTION SECTION -->
-
-    <section id="ask">
-
-        <!-- Anime picture -->
-
-        <div class="anime-container">
-
-            <span class="image-heart heart1">💗</span>
-            <span class="image-heart heart2">💕</span>
-            <span class="image-heart heart3">💖</span>
-            <span class="image-heart heart4">♡</span>
-
-            <img
-                src="valentine.png"
-                alt="My Valentine"
-                class="anime-picture"
-            >
+            <div class="side-text">
+                ᠪᠢ ᠴᠢᠮᠠᠳᠤ ᠬᠠᠢᠷᠠᠲᠠᠢ 💗
+            </div>
 
         </div>
 
-
-        <p class="question">
-            Will you go out with me? 🥺
-        </p>
-
-
-        <!-- Buttons -->
+        <div class="question">
+            ᠨᠠᠳᠠ ᠲᠠᠢ ᠪᠣᠯᠵᠤᠭᠠᠨ ᠳᠤ ᠶᠠᠪᠤᠬᠤ ᠤᠤ? 🥺
+        </div>
 
         <div class="buttons">
-
-            <button id="yesBtn">
-                Yes ♡
-            </button>
-
-            <button id="noBtn">
-                No 🙈
-            </button>
-
+            <button id="yes">ᠲᠡᠢᠮᠦ ♡</button>
+            <button id="no">ᠦᠭᠡᠢ 🙈</button>
         </div>
 
-    </section>
+    </div>
 
+    <div id="success">
 
-    <!-- SUCCESS SECTION -->
+        <h2>ᠴᠢ ᠲᠡᠢᠮᠦ ᠭᠡᠵᠦ ᠭᠡᠯᠡᠯ᠎ᠡ! 💗</h2>
 
-    <section id="success">
-
-        <div class="success-emoji">
-            🥰💐
-        </div>
-
-        <h2 class="success-title">
-            YAYYYY! ♡
-        </h2>
-
-        <p class="success-text">
-            I knew you'd say yes! 💗
+        <p>
+            ᠴᠢᠮᠠᠢᠭ ᠲᠡᠢᠮᠦ ᠭᠡᠵᠦ ᠬᠡᠯᠡᠬᠦ ᠶᠢ ᠮᠡᠳᠡᠵᠦ ᠪᠠᠢᠯ᠎ᠠ! 💕
         </p>
 
-        <div class="love-letter">
+        <img src="valentine-cat.png"
+             class="cat"
+             alt="Cute Valentine Cat">
 
-            Happy Valentine's Day! 💌
+        <p>
+            ᠪᠢ ᠴᠢᠮᠠᠳᠤ ᠬᠠᠢᠷᠠᠲᠠᠢ! 💐
+        </p>
 
-            <br>
+        <p>
 
-            You're my favorite person. ♡
-
-            <br><br>
-
-            I hope this little surprise
-            makes you smile. 🌷
-
-            <br>
-
-            I love you! 💕
-
-        </div>
-
-    </section>
+    </div>
 
 </div>
 
-
-<!-- JAVASCRIPT -->
-
 <script>
-
-/* =========================
-   ELEMENTS
-========================= */
-
-const yesBtn = document.getElementById("yesBtn");
-
-const noBtn = document.getElementById("noBtn");
-
-const ask = document.getElementById("ask");
-
+const yes = document.getElementById("yes");
+const no = document.getElementById("no");
+const main = document.getElementById("main");
 const success = document.getElementById("success");
 
+yes.addEventListener("click", function() {
 
-/* =========================
-   NO BUTTON ESCAPES
-========================= */
-
-function moveNoButton() {
-
-    const margin = 15;
-
-    const maxX =
-        window.innerWidth - noBtn.offsetWidth - margin;
-
-    const maxY =
-        window.innerHeight - noBtn.offsetHeight - margin;
-
-    const x = Math.max(
-        margin,
-        Math.random() * maxX
-    );
-
-    const y = Math.max(
-        margin,
-        Math.random() * maxY
-    );
-
-    noBtn.style.position = "fixed";
-
-    noBtn.style.left = x + "px";
-
-    noBtn.style.top = y + "px";
-
-    noBtn.style.zIndex = "1000";
-
-}
-
-
-/* Desktop */
-
-noBtn.addEventListener(
-    "pointerenter",
-    moveNoButton
-);
-
-
-/* Mobile */
-
-noBtn.addEventListener(
-    "touchstart",
-    function(event) {
-
-        event.preventDefault();
-
-        moveNoButton();
-
-    },
-    { passive: false }
-);
-
-
-/* =========================
-   YES BUTTON
-========================= */
-
-yesBtn.addEventListener("click", function() {
-
-    ask.style.display = "none";
-
+    main.style.display = "none";
     success.style.display = "block";
 
-    document.querySelector("h1").innerHTML =
-        "You said YES! 💗";
-
-    document.querySelector(".subtitle").innerHTML =
-        "This is the best day ever! ♡";
-
-    /* Hearts explosion */
-
-    for (let i = 0; i < 70; i++) {
-
-        setTimeout(createHeart, i * 40);
-
+    for (let i = 0; i < 40; i++) {
+        setTimeout(createHeart, i * 100);
     }
 
 });
 
+function moveNo() {
 
-/* =========================
-   CREATE HEARTS
-========================= */
+    no.style.position = "fixed";
+
+    let maxX = window.innerWidth - no.offsetWidth - 10;
+    let maxY = window.innerHeight - no.offsetHeight - 10;
+
+    let x = Math.random() * Math.max(maxX, 10);
+    let y = Math.random() * Math.max(maxY, 10);
+
+    no.style.left = x + "px";
+    no.style.top = y + "px";
+    no.style.zIndex = "1000";
+}
+
+no.addEventListener("mouseover", moveNo);
+
+no.addEventListener("touchstart", function(e) {
+    e.preventDefault();
+    moveNo();
+}, { passive: false });
 
 function createHeart() {
 
     const heart = document.createElement("div");
 
-    heart.className = "flying-heart";
+    heart.innerHTML = ["💗", "💕", "💖", "🌸", "♡"][Math.floor(Math.random() * 5)];
 
-    const hearts = [
-        "💗",
-        "💕",
-        "💖",
-        "💘",
-        "🌸",
-        "♡",
-        "💐"
-    ];
-
-    heart.innerHTML =
-        hearts[Math.floor(Math.random() * hearts.length)];
-
-    heart.style.left =
-        Math.random() * 100 + "vw";
-
-    heart.style.top =
-        (50 + Math.random() * 50) + "vh";
-
-    heart.style.fontSize =
-        (20 + Math.random() * 30) + "px";
+    heart.style.position = "fixed";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.bottom = "-30px";
+    heart.style.fontSize = (20 + Math.random() * 25) + "px";
+    heart.style.animation = "rise 3s linear forwards";
+    heart.style.pointerEvents = "none";
+    heart.style.zIndex = "9999";
 
     document.body.appendChild(heart);
 
-    setTimeout(function() {
-
-        heart.remove();
-
-    }, 3000);
-
+    setTimeout(() => heart.remove(), 3000);
 }
-
-
-/* =========================
-   BACKGROUND HEARTS
-========================= */
-
-setInterval(function() {
-
-    createHeart();
-
-}, 1500);
-
 </script>
 
 </body>
-
 </html>
