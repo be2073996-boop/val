@@ -1,0 +1,428 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Be My Valentine? ♡</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap');
+
+:root {
+  --pink: #f45f91;
+  --deep: #bd426d;
+  --soft: #fff0f5;
+  --line: #ffc4d6;
+  --ink: #754653;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  font-family: 'Nunito', sans-serif;
+  color: var(--ink);
+  background: linear-gradient(135deg, #fff8fb, #ffeaf2, #fff4f8);
+}
+
+/* Background hearts */
+
+.background-heart {
+  position: fixed;
+  color: #ffbfd4;
+  opacity: .65;
+  font-size: 60px;
+  pointer-events: none;
+  animation: drift 7s ease-in-out infinite;
+}
+
+.background-heart:nth-child(1) {
+  left: 5%;
+  top: 9%;
+}
+
+.background-heart:nth-child(2) {
+  right: 7%;
+  top: 17%;
+  animation-delay: -2s;
+}
+
+.background-heart:nth-child(3) {
+  left: 8%;
+  bottom: 12%;
+  animation-delay: -4s;
+}
+
+.background-heart:nth-child(4) {
+  right: 5%;
+  bottom: 8%;
+  animation-delay: -1s;
+}
+
+/* Main card */
+
+.card {
+  width: min(92vw, 510px);
+  text-align: center;
+  padding: 35px 22px;
+  border: 1px solid #ffe0e9;
+  border-radius: 32px;
+  background: rgba(255,255,255,.85);
+  box-shadow: 0 20px 60px rgba(222,104,145,.18);
+  position: relative;
+  z-index: 1;
+}
+
+.topline {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 13px;
+  color: var(--pink);
+  margin-bottom: 12px;
+}
+
+.topline span {
+  width: 58px;
+  height: 3px;
+  border-radius: 5px;
+  background: #ff9fbd;
+}
+
+.topline b {
+  font-size: 26px;
+}
+
+h1 {
+  color: var(--deep);
+  font-size: clamp(26px, 6vw, 38px);
+  line-height: 1.15;
+  margin: 0 0 12px;
+  font-weight: 900;
+}
+
+.subtitle {
+  color: #d65b83;
+  font-size: 17px;
+  font-weight: 800;
+}
+
+/* Cat */
+
+.art {
+  height: 220px;
+  display: grid;
+  place-items: center;
+  position: relative;
+  margin: 6px auto 0;
+}
+
+.kitty {
+  font-size: clamp(112px, 30vw, 165px);
+  line-height: 1;
+  animation: bob 2.5s ease-in-out infinite;
+}
+
+.mini {
+  position: absolute;
+  color: #f46b9a;
+  font-size: 27px;
+  animation: bob 2s ease-in-out infinite;
+}
+
+.mini.one {
+  left: 17%;
+  top: 25%;
+}
+
+.mini.two {
+  right: 16%;
+  top: 19%;
+  animation-delay: -.7s;
+}
+
+.mini.three {
+  left: 23%;
+  bottom: 20%;
+  animation-delay: -1.2s;
+}
+
+/* Buttons */
+
+.question {
+  margin: 0 0 23px;
+  color: #d65b83;
+  font-size: 19px;
+  font-weight: 900;
+}
+
+.buttons {
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  position: relative;
+}
+
+button {
+  font-family: inherit;
+  font-size: 18px;
+  font-weight: 900;
+  border-radius: 999px;
+  padding: 14px 36px;
+  border: 2px solid transparent;
+  cursor: pointer;
+  transition: .2s;
+}
+
+#yesBtn {
+  color: white;
+  background: linear-gradient(135deg, #ff7ba6, #e94f82);
+  box-shadow: 0 9px 22px #f8a7c4aa;
+}
+
+#yesBtn:hover {
+  transform: translateY(-3px) scale(1.04);
+}
+
+#noBtn {
+  color: #e65a88;
+  background: white;
+  border-color: #ffc2d5;
+  box-shadow: 0 6px 15px #f7b4cb55;
+}
+
+/* Success */
+
+#success {
+  display: none;
+  animation: pop .5s ease both;
+}
+
+#success h2 {
+  color: #e34f82;
+  font-size: 34px;
+  margin: 7px 0;
+}
+
+#success p {
+  color: #d65b83;
+  font-weight: 800;
+  font-size: 18px;
+}
+
+.big {
+  font-size: 82px;
+}
+
+.note {
+  margin-top: 15px;
+  padding: 14px 17px;
+  background: #fff3f8;
+  border: 1px solid #ffd5e3;
+  border-radius: 18px;
+  font-size: 16px;
+}
+
+/* Animations */
+
+@keyframes bob {
+  0%, 100% {
+    transform: translateY(0) rotate(-2deg);
+  }
+  50% {
+    transform: translateY(-9px) rotate(2deg);
+  }
+}
+
+@keyframes drift {
+  0%, 100% {
+    transform: translateY(0) rotate(-8deg);
+  }
+  50% {
+    transform: translateY(-18px) rotate(8deg);
+  }
+}
+
+@keyframes rise {
+  from {
+    transform: translateY(0) scale(.5);
+    opacity: 1;
+  }
+  to {
+    transform: translateY(-100vh) scale(1.5);
+    opacity: 0;
+  }
+}
+
+@keyframes pop {
+  from {
+    transform: scale(.65);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@media (max-height: 700px) {
+  .card {
+    padding-top: 20px;
+    padding-bottom: 22px;
+  }
+
+  .art {
+    height: 160px;
+  }
+
+  .kitty {
+    font-size: 120px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="background-heart">♥</div>
+<div class="background-heart">♡</div>
+<div class="background-heart">♥</div>
+<div class="background-heart">♡</div>
+
+<main class="card">
+
+  <div class="topline">
+    <span></span>
+    <b>♡</b>
+    <span></span>
+  </div>
+
+  <h1>Will you be my Valentine?</h1>
+
+  <p class="subtitle">
+    I have a tiny question for you…
+  </p>
+
+  <section id="ask">
+
+    <div class="art">
+      <span class="mini one">♥</span>
+      <span class="mini two">♥</span>
+      <span class="mini three">♡</span>
+
+      <div class="kitty">🐱💗</div>
+    </div>
+
+    <p class="question">
+      Will you go out with me? ♡
+    </p>
+
+    <div class="buttons">
+      <button id="yesBtn">Yes ♡</button>
+      <button id="noBtn">No 🙈</button>
+    </div>
+
+  </section>
+
+  <section id="success">
+
+    <div class="big">😻💐</div>
+
+    <h2>YAYYYY! ♡</h2>
+
+    <p>I knew you'd say yes! 💗</p>
+
+    <div class="note">
+      Happy Valentine's Day!<br>
+      You're my favorite person. ♡
+    </div>
+
+  </section>
+
+</main>
+
+<script>
+const yesBtn = document.getElementById('yesBtn');
+const noBtn = document.getElementById('noBtn');
+const ask = document.getElementById('ask');
+const success = document.getElementById('success');
+
+// NO товч зугтах
+
+function dodgeNo() {
+
+  const margin = 12;
+
+  const maxX = window.innerWidth - noBtn.offsetWidth - margin;
+  const maxY = window.innerHeight - noBtn.offsetHeight - margin;
+
+  noBtn.style.position = 'fixed';
+
+  noBtn.style.left =
+    Math.max(margin, Math.random() * maxX) + 'px';
+
+  noBtn.style.top =
+    Math.max(margin, Math.random() * maxY) + 'px';
+}
+
+noBtn.addEventListener('pointerenter', dodgeNo);
+
+noBtn.addEventListener('touchstart', (event) => {
+  event.preventDefault();
+  dodgeNo();
+}, { passive: false });
+
+noBtn.addEventListener('click', dodgeNo);
+
+// YES товч
+
+yesBtn.addEventListener('click', () => {
+
+  ask.style.display = 'none';
+
+  success.style.display = 'block';
+
+  for (let i = 0; i < 45; i++) {
+    setTimeout(makeHeart, i * 45);
+  }
+
+});
+
+// Hearts animation
+
+function makeHeart() {
+
+  const heart = document.createElement('span');
+
+  heart.className = 'heart-pop';
+
+  heart.textContent = ['💗', '💖', '💕', '♡', '💘']
+    [Math.floor(Math.random() * 5)];
+
+  heart.style.position = 'fixed';
+  heart.style.left = Math.random() * 100 + 'vw';
+  heart.style.top = (55 + Math.random() * 40) + 'vh';
+  heart.style.fontSize = (18 + Math.random() * 25) + 'px';
+  heart.style.zIndex = '5';
+  heart.style.pointerEvents = 'none';
+  heart.style.animation = 'rise 2.8s ease-out forwards';
+
+  document.body.appendChild(heart);
+
+  setTimeout(() => {
+    heart.remove();
+  }, 3000);
+}
+</script>
+
+</body>
+</html>
